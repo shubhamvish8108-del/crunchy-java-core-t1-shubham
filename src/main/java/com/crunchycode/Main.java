@@ -17,7 +17,7 @@ public class Main {
             switch (choice) {
                 case 1 -> addRecord(sc);
                 case 2 -> listRecords();
-                case 3 -> System.out.println("TODO: search");
+                case 3 -> searchRecords(sc);
                 case 4 -> System.out.println("TODO: delete");
                 case 5 -> System.out.println("TODO: summary");
                 case 0 -> running = false;
@@ -73,6 +73,20 @@ public class Main {
         }
         for (int i = 0; i < names.size(); i++) {
             System.out.println((i + 1) + ". " + names.get(i) + " - " + values.get(i));
+        }
+    }
+
+    static void searchRecords(Scanner sc) {
+        String query = readText(sc, "Search for: ").toLowerCase();
+        boolean found = false;
+        for (int i = 0; i < names.size(); i++) {
+            if (names.get(i).toLowerCase().contains(query)) {
+                System.out.println((i + 1) + ". " + names.get(i) + " - " + values.get(i));
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No match found.");
         }
     }
 }
