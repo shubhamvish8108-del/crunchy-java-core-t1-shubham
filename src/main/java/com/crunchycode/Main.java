@@ -1,17 +1,78 @@
 package com.crunchycode;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.ArrayList;
+import java.util.Scanner;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+public class Main {
+    static ArrayList<String> names = new ArrayList<>();
+    static ArrayList<Double> values = new ArrayList<>();
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            printMenu();
+            int choice = readInt(sc, "Choose an option: ");
+            switch (choice) {
+                case 1 -> addRecord(sc);
+                case 2 -> listRecords();
+                case 3 -> System.out.println("TODO: search");
+                case 4 -> System.out.println("TODO: delete");
+                case 5 -> System.out.println("TODO: summary");
+                case 0 -> running = false;
+                default -> System.out.println("Invalid option.");
+            }
+        }
+        System.out.println("Goodbye!");
+    }
+
+    static void printMenu() {
+        System.out.println("\n1. Add  2. List  3. Search  4. Delete  5. Summary  0. Exit");
+    }
+
+    static int readInt(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number.");
+            }
+        }
+    }
+
+    static String readText(Scanner sc, String prompt) {
+        System.out.print(prompt);
+        return sc.nextLine().trim();
+    }
+
+    static double readDouble(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Double.parseDouble(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+            }
+        }
+    }
+
+    static void addRecord(Scanner sc) {
+        String name = readText(sc, "Name: ");
+        double value = readDouble(sc, "Value: ");
+        names.add(name);
+        values.add(value);
+        System.out.println("Added.");
+    }
+
+    static void listRecords() {
+        if (names.isEmpty()) {
+            System.out.println("No records yet.");
+            return;
+        }
+        for (int i = 0; i < names.size(); i++) {
+            System.out.println((i + 1) + ". " + names.get(i) + " - " + values.get(i));
         }
     }
 }
