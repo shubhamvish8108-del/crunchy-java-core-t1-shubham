@@ -18,7 +18,7 @@ public class Main {
                 case 1 -> addRecord(sc);
                 case 2 -> listRecords();
                 case 3 -> searchRecords(sc);
-                case 4 -> System.out.println("TODO: delete");
+                case 4 -> deleteRecordPrompt(sc);
                 case 5 -> System.out.println("TODO: summary");
                 case 0 -> running = false;
                 default -> System.out.println("Invalid option.");
@@ -87,6 +87,28 @@ public class Main {
         }
         if (!found) {
             System.out.println("No match found.");
+        }
+    }
+
+    static boolean deleteRecord(int index) {
+        if (index < 0 || index >= names.size()) {
+            return false;
+        }
+        names.remove(index);
+        values.remove(index);
+        return true;
+    }
+
+    static void deleteRecordPrompt(Scanner sc) {
+        listRecords();
+        if (names.isEmpty()) {
+            return;
+        }
+        int number = readInt(sc, "Record number to delete: ");
+        if (deleteRecord(number - 1)) {
+            System.out.println("Deleted.");
+        } else {
+            System.out.println("Invalid record number.");
         }
     }
 }
