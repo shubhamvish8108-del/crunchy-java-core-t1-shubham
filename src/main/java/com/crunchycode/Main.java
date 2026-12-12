@@ -19,7 +19,7 @@ public class Main {
                 case 2 -> listRecords();
                 case 3 -> searchRecords(sc);
                 case 4 -> deleteRecordPrompt(sc);
-                case 5 -> System.out.println("TODO: summary");
+                case 5 -> showSummary();
                 case 0 -> running = false;
                 default -> System.out.println("Invalid option.");
             }
@@ -110,5 +110,55 @@ public class Main {
         } else {
             System.out.println("Invalid record number.");
         }
+    }
+
+    static double calculateTotal(ArrayList<Double> list) {
+        double total = 0;
+        for (double v : list) {
+            total += v;
+        }
+        return total;
+    }
+
+    static double calculateAverage(ArrayList<Double> list) {
+        if (list.isEmpty()) {
+            return 0;
+        }
+        return calculateTotal(list) / list.size();
+    }
+
+    static int indexOfMax(ArrayList<Double> list) {
+        int best = 0;
+        for (int i = 1; i < list.size(); i++) {
+            if (list.get(i) > list.get(best)) {
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    static int indexOfMin(ArrayList<Double> list) {
+        int best = 0;
+        for (int i = 1; i < list.size(); i++) {
+            if (list.get(i) < list.get(best)) {
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    static void showSummary() {
+        if (names.isEmpty()) {
+            System.out.println("No records yet.");
+            return;
+        }
+        int hi = indexOfMax(values);
+        int lo = indexOfMin(values);
+        System.out.println("--- Summary ---");
+        System.out.println("Records: " + names.size());
+        System.out.println("Total:   " + calculateTotal(values));
+        System.out.printf("Average: %.2f%n", calculateAverage(values));
+        System.out.println("Highest: " + names.get(hi) + " (" + values.get(hi) + ")");
+        System.out.println("Lowest:  " + names.get(lo) + " (" + values.get(lo) + ")");
     }
 }
